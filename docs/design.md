@@ -16,7 +16,11 @@ The reference has continuous position, velocity and acceleration. Computed torqu
 
 ## Training — `dataset`, `features`, `train`
 
-$$\mathcal L=\frac1N\sum_{t=1}^{N}\|\pi_\theta(o_t)-u_t^*\|^2$$
+$$
+\mathcal L=\frac{1}{2N}\sum_{t=1}^{N}\left\lVert\pi_\theta(o_t)-u_t^\star\right\rVert_2^2
+$$
+
+PyTorch averages squared error over both torque outputs and all examples. The factor of two accounts for the two joints. Before applying gain compensation, the entry point clips the requested base torque to the shared command limit.
 
 The 10-input MLP has two 64-unit tanh layers and two torque outputs. Teacher labels cover demonstrated and perturbed states; separate trajectories supply validation. This is supervised learning, not DAgger or RL. Large RL training was deferred to avoid unnecessary complexity and compute.
 
@@ -28,7 +32,10 @@ $$\hat a_i=\frac{\sum_{t\in W}u_{i,t}\hat\tau_{i,t}}{\sum_{t\in W}u_{i,t}^2}$$
 
 The estimator consumes the actual clipped request and observed response, not the true gain. It uses 60 samples and an excitation threshold. Least squares estimates two scalar gains without training another network; a mere threshold detects but does not estimate gain. Model errors and unknown disturbances can bias it.
 
-$$u_{i,t}=\operatorname{clip}\left(\frac{\pi_i(o_t)}{\max(\hat a_i,0.2)},-6.5,6.5\right)$$
+$$
+\bar u_{i,t}=\operatorname{clip}(\pi_i(o_t),-6.5,6.5),\qquad
+u_{i,t}=\operatorname{clip}\left(\frac{\bar u_{i,t}}{\max(\hat a_i,0.2)},-6.5,6.5\right).
+$$
 
 Compensation uses the preceding estimate and obeys equal torque limits for all methods. It cannot overcome insufficient physical authority. The oracle has privileged gain information and is a reference, not a proof of optimal control.
 

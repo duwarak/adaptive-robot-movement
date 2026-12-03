@@ -1,0 +1,23 @@
+{
+  "training_nominal_only_s": 6.3122609999991255,
+  "parameters": 4994,
+  "timing": {
+    "policy": {
+      "mean_us": 45.5334,
+      "p95_us": 56.40999999999999,
+      "max_us": 1035.8
+    },
+    "estimator": {
+      "mean_us": 31.6642,
+      "p95_us": 36.105,
+      "max_us": 1592.5
+    },
+    "controller_and_update": {
+      "mean_us": 81.5228,
+      "p95_us": 96.7049999999999,
+      "max_us": 1634.9
+    }
+  },
+  "python_traced_peak_bytes_including_timing_arrays": 149628,
+  "setup": "CPU, 100 warmup and 1000 timed calls, fixed joint state, no simulator or rendering in loop"
+}

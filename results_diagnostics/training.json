@@ -1,0 +1,10 @@
+{
+  "backend": "mujoco",
+  "seed": 11,
+  "training_samples": 11200,
+  "validation_samples": 2400,
+  "initial_validation_mse": 2.864635467529297,
+  "final_validation_mse": 2.603461503982544,
+  "sha256": "6f6cb6ef28f8688e647d9102387fa3ac3a7f9fe9b54e201de9fd274268da0222",
+  "training_state_perturbations": false
+}

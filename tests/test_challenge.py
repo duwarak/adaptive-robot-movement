@@ -8,6 +8,7 @@ from src.dynamics import DT, LIMIT, MuJoCo
 from src.estimator import Estimator
 from src.experiment import rollout
 from src.learn import load_policy
+from src.dynamics import nominal
 
 CFG = json.loads(CONFIG.read_text())
 
@@ -37,6 +38,25 @@ def test_estimator_abstains_without_excitation():
     est.update(np.zeros(2), np.zeros(2), np.ones(2), np.zeros(2))
     np.testing.assert_equal(est.gain, [1.,1.])
     assert np.isinf(est.relative_residual).all()
+
+
+def test_nominal_dynamics_match_mujoco_inertia_and_bias():
+    env = MuJoCo()
+    rng = np.random.default_rng(42)
+    for _ in range(12):
+        q, v = rng.normal(size=(2,2))
+        env.reset(q, v)
+        dense = np.zeros((2,2))
+        if int(env.mj.__version__.split(".")[0]) >= 4:
+            env.mj.mj_fullM(env.model, env.data, dense)
+        else:
+            try:
+                env.mj.mj_fullM(env.model, env.data, dense)
+            except TypeError:
+                env.mj.mj_fullM(env.model, dense, env.data.qM)
+        mass, bias = nominal(q,v)
+        np.testing.assert_allclose(mass, dense, atol=1e-12)
+        np.testing.assert_allclose(bias, env.data.qfrc_bias, atol=1e-12)
 
 
 def test_model_and_monitor():

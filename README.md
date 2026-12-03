@@ -2,7 +2,29 @@
 
 A simulated two-joint arm follows a moving target. At 2.4 seconds, the experiment can secretly weaken its shoulder motor. Can the arm use its recent commands and measured motion to estimate how much torque the motor still delivers and improve tracking?
 
-The five reconstruction commits preserve the surviving one-joint example, research report, rebuilt two-joint prototype and preliminary analytic trials. The original development history was unavailable. See [provenance](docs/provenance.md).
+**On three fresh MuJoCo trajectories, 50% shoulder weakening raised the fixed policy's tracking error to 0.10574 rad. Online compensation brought it down to 0.03767 rad.** A healthy motor opposed by an external torque produced the same motion and the same estimated weakness. This separates what the controller can recover from what it can diagnose.
+
+![Two MuJoCo replays at the same timestamp, showing fixed and adaptive tracking against the green reference](media/mujoco-comparison.gif)
+
+Recorded MuJoCo joint states, seed 101, replayed through the native renderer. Both sides use the same starting state, target and motor limits. The green line shows the target pose. The injected gain label is visible only for evaluation. [MP4](media/mujoco-comparison.mp4) · [Still frame](media/mujoco-frame.png)
+
+## Results from the locked test set
+
+We committed the protocol before running 14 conditions × 7 controllers × 3 paired seeds. The table gives mean post-event joint-angle RMSE in radians. The gated controller trusts a gain fit only when its residual is small. Conventional PD wins in the friction and severe-speed cases.
+
+| Condition | Fixed student | Adaptive | Gated | Oracle | PD |
+|---|---:|---:|---:|---:|---:|
+| Healthy arm | 0.03415 | 0.03415 | 0.03415 | 0.03415 | 0.04508 |
+| Shoulder at 50% | 0.10574 | 0.03767 | 0.05248 | 0.03415 | 0.08315 |
+| Healthy motors, viscous load | 0.28693 | 0.13740 | 0.27994 | 0.28693 | **0.07313** |
+| Healthy shoulder, opposing torque proportional to command | 0.10574 | 0.03767 | 0.05248 | 0.10574 | 0.08315 |
+| Shoulder at 10%, faster motion | 5.16513 | 4.72495 | 5.16505 | 4.57243 | **1.18247** |
+
+In the healthy opposing-torque case the adaptive estimator flagged a weak shoulder for about 98% of post-event samples. In the 10%-authority, high-speed case it reached the command limit about 94% of the time. These results use one frozen trained policy. The larger fault study tests simulated execution on this arm.
+
+[All seeds and controllers](results_locked/scores.csv) · [Means and sample deviations](results_locked/review/summary.csv) · [Offline trial explorer](results_locked/review/trials.html) · [Reproduction and metric definitions](docs/experiment-guide.md) · [Research journal and reviewer guide](docs/reviewer-guide.md) · [Ten-project source audit](docs/reference-audit.md)
+
+The five reconstruction commits preserve the surviving one-joint example, research report, rebuilt two-joint prototype and preliminary analytic trials. Later commits record the MuJoCo runs and new investigations. The original development history was unavailable. See [provenance](docs/provenance.md).
 
 ## Problem and hypothesis
 
@@ -49,7 +71,7 @@ To run the experiment on the analytic backend, use a separate directory.
 python -m src.experiment all --backend analytic --out results_reproduced
 ```
 
-## Verified local MuJoCo results
+## Earlier verified five-seed MuJoCo baseline
 
 On December 3, 2026, `python -m pytest -q` passed all three analytic unit tests. The separate simulation command `python -m src.experiment all --backend mujoco --out results_mujoco` trained a new policy with seed 11 and completed 210 MuJoCo rollouts. Seven scenarios, six controllers and five evaluation seeds (1–5) used the same 5 ms step, 6 s trajectory and ±6.5 N·m command limit. The five seeds vary the evaluation trajectory and any injected noise. They share one trained model. The run used Windows, Python 3.11.9, MuJoCo 4.1.0, PyTorch 2.15.0+cpu and NumPy 2.4.6.
 
@@ -137,4 +159,10 @@ The scorer also records command saturation and mean absolute gain error. In the 
 
 ## Scope and limitations
 
-The experiment covers supervised imitation learning and simulated, horizontal, two-joint motion without gravity or contact. Hardware performance, humanoid balance, dry friction and recovery under sustained saturation remain open questions. The surviving [one-joint script](archive/one_joint_original.py) documents the starting point. AI assistance was used in the reconstruction.
+The experiment covers supervised imitation learning and simulated, horizontal, two-joint motion without gravity or contact. Hardware performance, humanoid balance, dry friction and generalization across independent training runs remain open questions. Saturation was observed in the faster stress tests. The surviving [one-joint script](archive/one_joint_original.py) documents the starting point. AI assistance was used in the reconstruction, benchmark implementation, analysis and documentation.
+
+![Fault severity, physical limits and false alarms](results_locked/review/conditions.png)
+
+Means across seeds 101–103. Severe loss and higher motion speed are combined in the last condition. [Diagnostic time series](results_locked/review/diagnosis.png) · [Physical assumptions and observation ambiguity](docs/science.md) · [Training and transfer figures](results_locked/review/learning.png)
+
+The repository currently supplies no explicit reuse license. Upstream studies, software and the supplied research report retain their respective rights and attribution. [Release checks and verification commands](docs/release-checks.md)
