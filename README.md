@@ -20,6 +20,10 @@ flowchart LR
 
 ## Run locally
 
+### Opening the downloaded project
+
+Extract the ZIP and open the folder containing this README. The file that appeared garbled in the editor, `.git/objects/02/449701769c75ed3562897aed284fcc562546cd`, is a compressed Git object. Git's integrity check passed. Its readable contents are in [the recorded damping trial with estimation enabled and compensation disabled](results/trials/damping_estimate_only.csv). The CSV records both joints' positions, targets, actuator effectiveness estimates, and motor commands over time.
+
 Open PowerShell or a terminal in the extracted folder. Python 3.10+ is recommended.
 
 ```bash
