@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "backend": "mujoco",
+  "checkpoint": "results_mujoco/policy.pt",
+  "checkpoint_sha256": "977f0a6f1ce7dd367f635cfc8b25f25e6313b86359e02606678ee155fc24559b",
+  "seeds": [
+    101,
+    102,
+    103
+  ],
+  "steps": 1200,
+  "dt_s": 0.005,
+  "event_s": 2.4,
+  "command_limit_Nm": 6.5,
+  "controllers": [
+    "fixed",
+    "estimate_only",
+    "adaptive",
+    "gated",
+    "oracle",
+    "teacher",
+    "pd"
+  ],
+  "gain_alarm_threshold": 0.8,
+  "hold_steps": 20,
+  "gate_relative_residual": 0.2,
+  "gate_min_energy": 0.15,
+  "window": 60,
+  "conditions": {
+    "nominal": {},
+    "loss30": {
+      "gain": 0.7
+    },
+    "loss50": {
+      "gain": 0.5
+    },
+    "loss70": {
+      "gain": 0.3
+    },
+    "gradual": {
+      "gain": 0.5,
+      "ramp_s": 1.2
+    },
+    "pulse": {
+      "pulse_Nm": -0.6,
+      "pulse_s": 0.4
+    },
+    "viscous": {
+      "damping": 0.45
+    },
+    "noise": {
+      "gain": 0.5,
+      "noise": 0.001
+    },
+    "delay": {
+      "delay_steps": 4
+    },
+    "inertia": {
+      "mass_ratio": 1.4
+    },
+    "compound": {
+      "gain": 0.5,
+      "damping": 0.3,
+      "delay_steps": 2
+    },
+    "unseen": {
+      "gain": 0.5,
+      "speed": 1.45
+    },
+    "severe": {
+      "gain": 0.1,
+      "speed": 1.7
+    },
+    "mimic_loss": {
+      "opposing_command_fraction": 0.5
+    }
+  }
+}
