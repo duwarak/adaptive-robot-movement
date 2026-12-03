@@ -1,6 +1,8 @@
 # Adaptive Robot Movement Under Hidden Physical Failures
 
-A Python/MuJoCo research prototype studying whether lightweight online actuator-effectiveness estimation can preserve learned movement after hidden actuator weakening. **This is a newly reconstructed repository. The previous project directory and original Git history could not be recovered.** The measured results in this package use a separate analytic physics backend; the MuJoCo backend is supplied but not yet verified.
+A simulated two-joint arm follows a moving target. At 2.4 seconds, the experiment can secretly weaken its shoulder motor. Can the arm use its recent commands and measured motion to estimate how much torque the motor still delivers and improve tracking?
+
+The five reconstruction commits preserve the surviving one-joint example, research report, rebuilt two-joint prototype and preliminary analytic trials. The original development history was unavailable. See [provenance](docs/provenance.md).
 
 ## Problem and hypothesis
 
@@ -8,14 +10,15 @@ A learned controller may not observe its true motor strength (information failur
 
 ```mermaid
 flowchart LR
- R[Target motion] --> P[Learned policy]
- O[Joint observations] --> P
- P --> C[Bounded compensation]
- E[Online gain estimate] --> C
- C --> H[Hidden actuator and physics]
+ R[Target angles and derivatives] --> P[Learned policy]
+ O[Measured angles and velocities] --> P
+ P --> C[Scale and clip the torque command]
+ E[Estimate motor effectiveness] -->|next step| C
+ C -->|issued command| H[Hidden motor gain and arm dynamics]
+ D[External torque or viscous friction] --> H
  H --> O
- C --> E
- O --> E
+ C -->|command history| E
+ O -->|motion history| E
 ```
 
 ## Run locally
@@ -24,21 +27,52 @@ flowchart LR
 
 Extract the ZIP and open the folder containing this README. The file that appeared garbled in the editor, `.git/objects/02/449701769c75ed3562897aed284fcc562546cd`, is a compressed Git object. Git's integrity check passed. Its readable contents are in [the recorded damping trial with estimation enabled and compensation disabled](results/trials/damping_estimate_only.csv). The CSV records both joints' positions, targets, actuator effectiveness estimates, and motor commands over time.
 
-Open PowerShell or a terminal in the extracted folder. Python 3.10+ is recommended.
+Open a terminal in the project folder. The `all` command first trains a policy using the selected engine and then evaluates it. The examples use fresh directory names to preserve the included results.
 
 ```bash
 python -m pip install -r requirements.txt
 python -m pytest -q
-python -m src.experiment all --backend mujoco --out results_mujoco
+python -m src.experiment all --backend mujoco --out rerun_mujoco
 ```
 
-To reproduce the analytic-backend study separately:
+To evaluate the archived analytic policy directly in MuJoCo without retraining, run the following in PowerShell.
+
+```powershell
+New-Item -ItemType Directory rerun_transfer
+Copy-Item results/policy.pt rerun_transfer/policy.pt
+python -m src.experiment evaluate --backend mujoco --out rerun_transfer
+```
+
+To run the experiment on the analytic backend, use a separate directory.
 
 ```bash
 python -m src.experiment all --backend analytic --out results_reproduced
 ```
 
-## Results: analytic backend only
+## Verified local MuJoCo results
+
+On December 3, 2026, `python -m pytest -q` passed all three analytic unit tests. The separate simulation command `python -m src.experiment all --backend mujoco --out results_mujoco` trained a new policy with seed 11 and completed 210 MuJoCo rollouts. Seven scenarios, six controllers and five evaluation seeds (1–5) used the same 5 ms step, 6 s trajectory and ±6.5 N·m command limit. The five seeds vary the evaluation trajectory and any injected noise. They share one trained model. The run used Windows, Python 3.11.9, MuJoCo 4.1.0, PyTorch 2.15.0+cpu and NumPy 2.4.6.
+
+Each entry below is mean post-event joint-angle RMSE in radians across the five seeds. Lower is better. The oracle scales the learned command using the true motor gains. During the two healthy-motor disturbances those gains stay at one, so the oracle and fixed commands coincide.
+
+| Condition from 2.4 s | Fixed | Adaptive | Oracle | Conventional PD | Adaptive gain error¹ |
+|---|---:|---:|---:|---:|---:|
+| Both motors healthy, no disturbance | 0.03393 | 0.03393 | 0.03393 | 0.04537 | 0.0000 |
+| Shoulder delivers 50% of commanded torque | 0.10569 | 0.03786 | 0.03393 | 0.08323 | 0.0071 |
+| Healthy motors, added viscous friction on both joints | 0.28792 | 0.13990 | 0.28792 | **0.07363** | **0.5554** |
+| Healthy motors, −0.6 N·m shoulder torque for 0.4 s | 0.04954 | 0.03541 | 0.04954 | 0.05165 | 0.0259 |
+
+¹ Mean absolute difference between estimated and true effectiveness, averaged over both joints, post-event time steps and seeds. Effectiveness is a fraction of commanded torque.
+
+Under 50% motor loss, adaptation reduced the mean tracking error by **64.2%** relative to the fixed policy. The sample standard deviations were 0.00463 rad for fixed, 0.00197 for adaptive and 0.00138 for oracle. The reported post-event saturation fraction was zero for every controller and scenario. These trials therefore evaluate recovery with torque headroom.
+
+**Why friction and external torque matter.** In the friction trial, the simulator applied a velocity-dependent torque of −0.45 times each joint's velocity. The adaptive controller cut tracking error while its gain estimates drifted far from the true value of one, and conventional PD tracked more accurately. The separate torque pulse produced a smaller gain error. Both cases show why tracking and fault diagnosis need separate measurements.
+
+**Transfer of the archived policy.** A second 210-rollout evaluation loaded the original analytic checkpoint directly into MuJoCo. Under 50% loss its five-seed means were 0.10569 rad fixed, 0.03786 adaptive and 0.03393 oracle. Its seed-1 adaptive reduction was 63.8%. The two engines implement closely matched horizontal arm dynamics, so agreement here has limited scope.
+
+[MuJoCo training record](results_mujoco/training.json) · [Per-seed scores](results_mujoco/summary.csv) · [Means and sample deviations](results_mujoco/aggregates.csv) · [Seed-1 traces](results_mujoco/trials/) · [Archived-policy transfer scores](results_mujoco_transfer/summary.csv)
+
+## Preliminary analytic results from the reconstruction
 
 In a single-seed 50% actuator-loss trial at 2.4 seconds, the fixed learned controller reached post-event joint-angle RMSE 0.10361 rad, PD 0.08193 rad, adaptive 0.03747 rad, and oracle 0.03294 rad. Estimation-only matched fixed. The adaptive result is about 63.8% lower than fixed in this particular trial, not a general guarantee.
 
@@ -49,6 +83,44 @@ In a single-seed 50% actuator-loss trial at 2.4 seconds, the fixed learned contr
 42 complete single-seed raw traces and a summary are in `results/`. A five-seed evaluation was attempted but interrupted; its aggregate results were not saved. Training logs and a learned checkpoint are included. Three analytic unit tests passed.
 
 ## Architecture and reasoning
+
+**1. Teach the nominal movement.** The target angles vary smoothly so the arm has a well-defined target velocity and acceleration at each step. A controller that knows the nominal dynamics supplies example torques. The small neural network learns to imitate them by minimizing the average squared difference between its two torque outputs and the teacher's outputs.
+
+$$
+\mathcal L(\theta) = \frac{1}{2N}\sum_{k=1}^{N}
+\left\lVert \pi_\theta(o_k)-u_k^{\mathrm{teacher}}\right\rVert_2^2
+$$
+
+Here $N$ counts examples and $o_k$ contains joint state and reference information. Validation uses separate trajectories. Imitation loss measures how well the student predicts a command. Tracking error measures what happens when those commands actually move the arm.
+
+**2. Infer delivered torque from motion.** Every 5 ms, the estimator uses the change in measured velocity to infer the torque that would explain the motion under its nominal two-link model.
+
+$$
+\widehat{\tau}_k = M(q_k)\frac{v_{k+1}-v_k}{\Delta t} + C(q_k,v_k)
+$$
+
+$M$ describes the arm's inertia and $C$ accounts for velocity-dependent forces. An external torque also changes velocity, so this inference can attribute some of that torque to the motors.
+
+**3. Estimate and compensate on the next command.** For each motor $i$, fit a gain to the last 60 issued commands and inferred torques. Commands with too little combined energy leave the previous estimate in place. The implementation bounds the estimate to $[0.2,1.2]$.
+
+$$
+\hat a_i = \frac{\sum_{k\in W} u_{i,k}\widehat{\tau}_{i,k}}
+                  {\sum_{k\in W} u_{i,k}^{2}},
+\qquad
+u_{i,\mathrm{next}} = \operatorname{clip}\!\left(
+ \frac{u^{\mathrm{base}}_{i,\mathrm{next}}}{\max(\hat a_i,0.2)},-6.5,6.5\right)
+$$
+
+If the inferred gain is 0.5, the adaptive controller requests twice the base torque until it reaches the command limit. The fixed controller assumes a gain of one. The oracle receives the true gain. Each uses the same learned policy, target, initial state, and per-motor limit within a matched trial. The estimation-only controller records the estimate while sending the fixed policy's commands.
+
+**4. Score movement and diagnosis separately.** Tracking error combines both joints after the event. For $T$ post-event samples and two joints, the reported error in radians is
+
+$$
+\mathrm{RMSE} = \sqrt{\frac{1}{2T}
+\sum_{k\in\mathrm{post}}\sum_{i=1}^{2}(q_{i,k}-q^\star_{i,k})^2}.
+$$
+
+The scorer also records command saturation and mean absolute gain error. In the friction-only and external-torque-only trials the true gains stay at one, so an estimate that drifts away from one measures misattribution even if tracking improves.
 
 | Component | Purpose and rationale |
 |---|---|
@@ -65,4 +137,4 @@ In a single-seed 50% actuator-loss trial at 2.4 seconds, the fixed learned contr
 
 ## Scope and limitations
 
-This project demonstrates supervised imitation learning, not reinforcement learning. It does not demonstrate humanoid balance, real-robot safety, or uniquely identifying faults under arbitrary disturbances. MuJoCo execution and simulation video remain pending. The original surviving one-joint script is under `archive/`. The new Git history documents actual reconstruction steps, not recovered historical commits. AI assistance was used; represent authorship and skills accurately.
+The experiment covers supervised imitation learning and simulated, horizontal, two-joint motion without gravity or contact. Hardware performance, humanoid balance, dry friction and recovery under sustained saturation remain open questions. The surviving [one-joint script](archive/one_joint_original.py) documents the starting point. AI assistance was used in the reconstruction.
