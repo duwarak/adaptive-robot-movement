@@ -1,0 +1,9 @@
+{
+  "backend": "analytic",
+  "seed": 11,
+  "training_samples": 11200,
+  "validation_samples": 2400,
+  "initial_validation_mse": 2.8646352291107178,
+  "final_validation_mse": 0.0007051779539324343,
+  "sha256": "817f93a9c7d7d15d6fafa4a3569288b59e1cd9f6e53459864633df531d00ae94"
+}
