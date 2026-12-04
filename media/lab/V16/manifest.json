@@ -1,0 +1,60 @@
+{
+  "experiment": "E03",
+  "seed": 101,
+  "frames": 72,
+  "fps": 12,
+  "camera": "close",
+  "size_px": [
+    1104,
+    756
+  ],
+  "playback_speed": 1.0,
+  "source_dt_s": 0.005,
+  "event_s": 2.4,
+  "source_duration_s": 6.0,
+  "panels": {
+    "fixed": {
+      "condition": "loss50",
+      "controller": "fixed",
+      "trace_source": "evidence/vscode-E03/traces.npz",
+      "checkpoint_sha256": "977f0a6f1ce7dd367f635cfc8b25f25e6313b86359e02606678ee155fc24559b",
+      "array_sha256_float64": "30989719faa47cb6832123304311b49cb03dae4007db63fb8c0406dc82365d3f"
+    },
+    "adaptive": {
+      "condition": "loss50",
+      "controller": "adaptive",
+      "trace_source": "evidence/vscode-E03/traces.npz",
+      "checkpoint_sha256": "977f0a6f1ce7dd367f635cfc8b25f25e6313b86359e02606678ee155fc24559b",
+      "array_sha256_float64": "73592cd76cd60ad462e975c090eafbf21b5466c76ed9d318a439a18f2364832b"
+    },
+    "gated": {
+      "condition": "loss50",
+      "controller": "gated",
+      "trace_source": "evidence/vscode-E03/traces.npz",
+      "checkpoint_sha256": "977f0a6f1ce7dd367f635cfc8b25f25e6313b86359e02606678ee155fc24559b",
+      "array_sha256_float64": "604d0a18e991cabb03164245350ad099eb15c98e8911d874be2f1efe2e7e1eaf"
+    },
+    "pd": {
+      "condition": "loss50",
+      "controller": "pd",
+      "trace_source": "evidence/vscode-E03/traces.npz",
+      "checkpoint_sha256": null,
+      "array_sha256_float64": "f274e1c2c61a33cb8d2ae09fa18adc8cd4f3284ed41b6c0b77c0062aae906a68"
+    },
+    "oracle": {
+      "condition": "loss50",
+      "controller": "oracle",
+      "trace_source": "evidence/vscode-E03/traces.npz",
+      "checkpoint_sha256": "977f0a6f1ce7dd367f635cfc8b25f25e6313b86359e02606678ee155fc24559b",
+      "array_sha256_float64": "74356984e1f5dcf7cc350749307859968ba221e4249a4f75ec518ed29f412abb"
+    }
+  },
+  "model_sha256": "6808dbf34a211bbe1147b64813859ffbb25308a803faa1cd1ec285955fbd3533",
+  "config_sha256": "dd5559c79251372d5c55f428ab1f1a94dabcf9ab5118528925cbd5699a02c4c5",
+  "mujoco": "4.1.0",
+  "code_commit": "d165e74e2c9a45021516f4a6b12b8fc4aa953b69",
+  "files": {
+    "movement.mp4": "c9a48a189ca4a4327ef0197874821e961e62355d8d4cd09421b6784dfb935595",
+    "frame.png": "946f0dfa6fa88d5fd8138f5302d33820487ceb3c880a7cb32dbf816f0fbc8326"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "experiment": "E23",
+  "condition": "mimic_loss",
+  "seed": 101,
+  "controllers": [
+    "fixed",
+    "adaptive",
+    "gated",
+    "pd",
+    "oracle"
+  ],
+  "source": "results_locked/trials/mimic_loss.npz",
+  "source_sha256": "bf5a38331ec0faf381ea3fb33939a913f7cdd16e140380d48a0b5d08be5c94f8",
+  "files": {
+    "diagnostics.pdf": "5f4410682e79c7da8e7123d79fe4499b5527d2bc18a41fa1be7dd81d66034ba4",
+    "diagnostics.png": "a1db9ce0772064e37d4c24503082e5b495f4fcc3adcbca4aec4f4e71d45cf892"
+  }
+}

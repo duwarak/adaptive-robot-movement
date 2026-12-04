@@ -1,0 +1,57 @@
+{
+  "training_seeds": [
+    11,
+    23,
+    37
+  ],
+  "test_seeds": [
+    501,
+    502,
+    503
+  ],
+  "conditions": [
+    "nominal",
+    "loss50",
+    "viscous",
+    "unseen"
+  ],
+  "initial_teacher_trajectories": 8,
+  "new_trajectories_per_round": 4,
+  "aggregate_rounds": 2,
+  "epochs_per_stage": 20,
+  "batch_size": 128,
+  "training_dt_s": 0.005,
+  "speed_levels": [
+    1,
+    1.7
+  ],
+  "gain_levels": [
+    1,
+    0.5,
+    0.1
+  ],
+  "sensor_noise_Nm": 0.05,
+  "sensor_window_steps": 60,
+  "pid_tuning_seeds": [
+    401,
+    402
+  ],
+  "pid_gains": [
+    [
+      12,
+      3,
+      1
+    ],
+    [
+      18,
+      4,
+      3
+    ],
+    [
+      24,
+      5,
+      4
+    ]
+  ],
+  "decision": "Choose PID using mean across nominal and viscous tuning conditions. Test all learned checkpoints with fixed feedback on paired held-out trajectories; no selection by test performance."
+}

@@ -1,0 +1,136 @@
+{
+  "trials": 294,
+  "run": {
+    "code_commit": "5b23d01734c19a8ddac91c878ba0fe10f736278f",
+    "protocol": {
+      "version": 1,
+      "backend": "mujoco",
+      "checkpoint": "results_mujoco/policy.pt",
+      "checkpoint_sha256": "977f0a6f1ce7dd367f635cfc8b25f25e6313b86359e02606678ee155fc24559b",
+      "seeds": [
+        101,
+        102,
+        103
+      ],
+      "steps": 1200,
+      "dt_s": 0.005,
+      "event_s": 2.4,
+      "command_limit_Nm": 6.5,
+      "controllers": [
+        "fixed",
+        "estimate_only",
+        "adaptive",
+        "gated",
+        "oracle",
+        "teacher",
+        "pd"
+      ],
+      "gain_alarm_threshold": 0.8,
+      "hold_steps": 20,
+      "gate_relative_residual": 0.2,
+      "gate_min_energy": 0.15,
+      "window": 60,
+      "conditions": {
+        "nominal": {},
+        "loss30": {
+          "gain": 0.7
+        },
+        "loss50": {
+          "gain": 0.5
+        },
+        "loss70": {
+          "gain": 0.3
+        },
+        "gradual": {
+          "gain": 0.5,
+          "ramp_s": 1.2
+        },
+        "pulse": {
+          "pulse_Nm": -0.6,
+          "pulse_s": 0.4
+        },
+        "viscous": {
+          "damping": 0.45
+        },
+        "noise": {
+          "gain": 0.5,
+          "noise": 0.001
+        },
+        "delay": {
+          "delay_steps": 4
+        },
+        "inertia": {
+          "mass_ratio": 1.4
+        },
+        "compound": {
+          "gain": 0.5,
+          "damping": 0.3,
+          "delay_steps": 2
+        },
+        "unseen": {
+          "gain": 0.5,
+          "speed": 1.45
+        },
+        "severe": {
+          "gain": 0.1,
+          "speed": 1.7
+        },
+        "mimic_loss": {
+          "opposing_command_fraction": 0.5
+        }
+      }
+    },
+    "protocol_canonical_sha256": "bd8811c0063c4be7da0872361e47f1cca424d1f62142b1edd3e924f51ab750c9",
+    "fields": [
+      "time",
+      "q1",
+      "q2",
+      "target1",
+      "target2",
+      "true_a1",
+      "true_a2",
+      "estimate1",
+      "estimate2",
+      "u1",
+      "u2",
+      "v1",
+      "v2",
+      "base1",
+      "base2",
+      "predicted_v1",
+      "predicted_v2",
+      "measured_next_v1",
+      "measured_next_v2",
+      "applied1",
+      "applied2",
+      "external1",
+      "external2",
+      "gate1",
+      "gate2"
+    ],
+    "trace_precision": "float32; scores computed before rounding",
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "torch": "2.15.0+cpu",
+    "mujoco": "4.1.0",
+    "seconds_including_io": 33.284421999996994,
+    "trials": 294
+  },
+  "identical_files": {
+    "scores.csv": "674a6252b5bd22c933aa3a8825a3acb3fbe0dfb7930fe0bd95b5e1e86d677e10",
+    "trials/compound.npz": "bf756ce63f9e8856ec75cbaa5a5c02e03f806da21c2eda5f9169fc0b3d2af1cb",
+    "trials/delay.npz": "dbe7294ced7443156472a93ce896105328ba74f9afebd9982883bd70ff8b2311",
+    "trials/gradual.npz": "0707b7c80ca10e631a994047bf7558e51246ffe2a154214c00c1b690b0f426ee",
+    "trials/inertia.npz": "a93ca30b600b8082edce3e86dfc2264e3c35afec26789eb0e752234d276a3139",
+    "trials/loss30.npz": "56e3825bc1f40fd358858d1b37d13c4ab75b723a03311a42db4cdb071b130e93",
+    "trials/loss50.npz": "e66e09db85537c74d3383f1bdbc77c4530700672856abd0294d2c688eea2c1d8",
+    "trials/loss70.npz": "21020a2d4b0da25bca2c9e9405e518b7e216e54e31a165dc110fa670925a0a1e",
+    "trials/mimic_loss.npz": "bf5a38331ec0faf381ea3fb33939a913f7cdd16e140380d48a0b5d08be5c94f8",
+    "trials/noise.npz": "b30dd0c3e3d9e5cbf4ff3702c9b3598bf6f3149d4c5bf40d5671250692972158",
+    "trials/nominal.npz": "2c6e67b1b8d47047ef702b5698f6a8c4fe5d388611590de01c91ff50ee74dc5f",
+    "trials/pulse.npz": "53f86ba6363be9bb528363032aca7b2a30f8b60cf39e93998127273cdc6ccbee",
+    "trials/severe.npz": "8827a79bf4c89e0d40a1b52b824585dd48d0462bbbbb72248217734601ecff2a",
+    "trials/unseen.npz": "5582f0fd6fe5188e46dc0fbe613d295a52b94697cc5366e4ed556525b139a0e0",
+    "trials/viscous.npz": "beda1fe471a53db8f2303df4a5bec1dee441eed957729d51f59a4e3914253c0b"
+  }
+}

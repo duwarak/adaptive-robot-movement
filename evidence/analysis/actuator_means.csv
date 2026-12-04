@@ -1,0 +1,7 @@
+plant,speed,rmse_rad
+native_gain,1,0.08360901654658175
+force_ceiling,1,0.045364799701409914
+lag_speed_envelope,1,0.04536800479154777
+native_gain,1.7,0.558019882493898
+force_ceiling,1.7,0.4566408987760917
+lag_speed_envelope,1.7,0.5141308184355599

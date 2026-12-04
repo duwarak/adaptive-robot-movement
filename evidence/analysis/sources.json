@@ -1,0 +1,11 @@
+{
+  "evidence/learning/behavioral-cloning-11/evaluation.csv": "f5845cc65193d875b18588c4256232234ca3b69f21fb34ef4856235294fcffbd",
+  "evidence/learning/behavioral-cloning-23/evaluation.csv": "d94c2400f9ec86124a1adaabe1bfb7af78d7a16f6c42dd62690ebb038fe2d031",
+  "evidence/learning/behavioral-cloning-37/evaluation.csv": "55f3dc22e4b4660403328c8960eb0f83cef8eeb54f589f6b0a7e927a9518005c",
+  "evidence/learning/dagger-11/evaluation.csv": "a3eddd813a1d47fbd6c0cc5cc43286949606e99d59d08de12019f7fdbb83f719",
+  "evidence/learning/dagger-23/evaluation.csv": "6125f014885985247a0844d11cc38e283b96f83e16772adf6f362d6a36401e8a",
+  "evidence/learning/dagger-37/evaluation.csv": "76cb5d57701a40d161436b080901762e5496625e91b5e4d0dcfb7fe7a94c8991",
+  "evidence/mechanics/sensor_windows.csv": "cd18b05c057bc609cb838d96b221b0a7360d11a0d10214952acd8f5dabcaa47a",
+  "evidence/mechanics/factorial.csv": "cf3027933cff81ba8fbc9aeec5d1559285e3da21f461b938d38f068f6aa4b75c",
+  "evidence/mechanics/actuators.csv": "34894ab83a789d8145450ef2710dfefb5cad9c20ab4d1d9e0512920da9618dfc"
+}

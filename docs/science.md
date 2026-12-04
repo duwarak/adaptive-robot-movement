@@ -80,3 +80,7 @@ A motor with gain $a_i$ and a command cap of 6.5 N·m can deliver at most $6.5a_
 | [He et al., ASAP (2025)](https://arxiv.org/abs/2502.01143), [CROSSER](https://ieeexplore.ieee.org/document/11231381/) and [MOSAIC](https://arxiv.org/abs/2602.08594) | Simulator mismatch and hardware-specific residual corrections require explicit evaluation. Our analytic–MuJoCo comparison deliberately uses almost matching dynamics and supplies no hardware transfer evidence. |
 | [SIMPLER](https://arxiv.org/abs/2405.05941) and [HumanoidBench](https://arxiv.org/abs/2403.10506) | Paired physical evaluation and broad humanoid benchmarks respectively illustrate the evidence that a small fixed-base tracking test cannot supply. |
 | [DeepMimic](https://arxiv.org/abs/1804.02717), [AMP](https://arxiv.org/abs/2104.02180) and [LocoMuJoCo](https://github.com/robfiras/loco-mujoco) | Motion imitation can involve reinforcement learning, discriminators or whole-body datasets. Here supervised teacher torques and analytic reference trajectories isolate hidden actuation from motion retargeting and balance. |
+
+## Development-branch extensions
+
+The [torque-sensor uncertainty calculation, learning protocol and actuator models](development-math.md) describe the later experiments that test the open questions above.

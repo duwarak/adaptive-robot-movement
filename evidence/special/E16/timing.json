@@ -1,0 +1,17 @@
+{
+  "policy": {
+    "mean_us": 35.5153,
+    "p95_us": 48.205,
+    "max_us": 252.6
+  },
+  "estimator": {
+    "mean_us": 30.3555,
+    "p95_us": 35.205,
+    "max_us": 968.2
+  },
+  "controller_and_update": {
+    "mean_us": 69.6715,
+    "p95_us": 89.60999999999999,
+    "max_us": 1007.3
+  }
+}

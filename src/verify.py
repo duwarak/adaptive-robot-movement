@@ -139,10 +139,16 @@ def check_file(path):
         return f"CSV schema and {count} data rows"
     if ext==".npz":
         with np.load(path,allow_pickle=False) as file:
-            assert len(file.files)==21
+            legacy_locked=path.parent==ROOT/"results_locked/trials"
+            if legacy_locked:
+                assert len(file.files)==21
+            assert file.files
             for name in file.files:
-                assert file[name].shape==(1200,25) and np.isfinite(file[name]).all()
-        return "21 finite numeric traces"
+                a=file[name]
+                assert a.size and np.isfinite(a).all()
+                if legacy_locked or path.name in ("evaluations.npz","traces.npz"):
+                    assert a.shape==(1200,25)
+        return "Numeric archive and trace dimensions checked"
     if ext==".pt":
         model=network()
         model.load_state_dict(torch.load(path,map_location="cpu",weights_only=True))
@@ -159,7 +165,8 @@ def check_file(path):
         import imageio_ffmpeg
         subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(),"-v","error","-xerror","-i",str(path),"-f","null","-"],check=True)
         return "Video decoded in full"
-    if ext==".json":
+    if ext in (".json",".code-workspace"):
+
         doc=json.loads(path.read_text())
         if path.name=="training.json":
             assert sha(path.parent/"policy.pt")==doc["sha256"]
@@ -182,13 +189,15 @@ def check_file(path):
     if ext==".pdf":
         from pypdf import PdfReader
         pages=PdfReader(path).pages
-        assert len(pages)==15 and all(p.extract_text().strip() for p in pages)
-        return "15 PDF pages loaded and text extracted"
-    if ext==".html":
-        from html.parser import HTMLParser
-        HTMLParser().feed(path.read_text(encoding="utf-8"))
-        return "HTML parsed"
-    if ext in (".txt",".cff") or path.name in (".gitignore",".gitattributes"):
+        assert len(pages)>0 and all(p.extract_text().strip() for p in pages)
+        if path.name=="research-report.pdf":
+            assert len(pages)==15
+        return "PDF pages loaded and text extracted"
+    if ext==".toml":
+        import tomllib
+        tomllib.loads(path.read_text(encoding="utf-8"))
+        return "TOML parsed"
+    if ext in (".txt",".cff",".sh") or path.name in (".gitignore",".gitattributes"):
         assert path.read_text(encoding="utf-8").strip()
         return "Text decoded"
     raise ValueError(f"Provide a check for {path.name}")
@@ -198,6 +207,10 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report",type=Path,required=True)
     args=parser.parse_args()
+    verify_checkout(args.report)
+
+
+def verify_checkout(report_path):
     raw=subprocess.check_output(["git","ls-files","-z"],cwd=ROOT).decode()
     entries,errors={},{}
     for name in filter(None,raw.split("\0")):
@@ -213,9 +226,14 @@ def main():
             print(name,rollouts[name],flush=True)
         except Exception as error:
             errors[name]=repr(error)
+    try:
+        from adaptive_robot.audit import validate
+        rollouts["development_studies"]=validate()
+    except Exception as error:
+        errors["development_studies"]=repr(error)
     report=dict(commit=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
                 files=entries,simulations_replayed=rollouts,errors=errors)
-    args.report.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
+    report_path.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     print(f"{len(entries)} files checked, {len(errors)} errors",flush=True)
     if errors:
         print(json.dumps(errors,indent=2)[:4000])

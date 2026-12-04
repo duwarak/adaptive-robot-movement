@@ -1,0 +1,39 @@
+{
+  "experiment": "E06",
+  "seed": 101,
+  "frames": 72,
+  "fps": 12,
+  "camera": "close",
+  "size_px": [
+    736,
+    424
+  ],
+  "playback_speed": 1.0,
+  "source_dt_s": 0.005,
+  "event_s": 2.4,
+  "source_duration_s": 6.0,
+  "panels": {
+    "fixed": {
+      "condition": "pulse",
+      "controller": "fixed",
+      "trace_source": "results_locked/trials/pulse.npz",
+      "checkpoint_sha256": "977f0a6f1ce7dd367f635cfc8b25f25e6313b86359e02606678ee155fc24559b",
+      "array_sha256_float64": "757969880aa1b2c2784ece6fdf2dbf447e996fbffaf094ab6c1dce84dac7ada9"
+    },
+    "adaptive": {
+      "condition": "pulse",
+      "controller": "adaptive",
+      "trace_source": "results_locked/trials/pulse.npz",
+      "checkpoint_sha256": "977f0a6f1ce7dd367f635cfc8b25f25e6313b86359e02606678ee155fc24559b",
+      "array_sha256_float64": "a5c3021f0911d287c9628423da3135b2ed5e86ed547286bd306ce008cda0399b"
+    }
+  },
+  "model_sha256": "6808dbf34a211bbe1147b64813859ffbb25308a803faa1cd1ec285955fbd3533",
+  "config_sha256": "dd5559c79251372d5c55f428ab1f1a94dabcf9ab5118528925cbd5699a02c4c5",
+  "mujoco": "4.1.0",
+  "code_commit": "90ab7e4b1908812b22851a42fb10c99c56f9d7ca",
+  "files": {
+    "movement.mp4": "0a5a1d9cc98dcb73e7175fa4d9531beafcb4ce4de63d4628c0850803472cf064",
+    "frame.png": "88393dc8cfea8f62f9f795ff01a368f400e543757a2cc0b528b0a056c08b4593"
+  }
+}

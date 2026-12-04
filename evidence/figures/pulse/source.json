@@ -1,0 +1,18 @@
+{
+  "experiment": "E06",
+  "condition": "pulse",
+  "seed": 101,
+  "controllers": [
+    "fixed",
+    "adaptive",
+    "gated",
+    "pd",
+    "oracle"
+  ],
+  "source": "results_locked/trials/pulse.npz",
+  "source_sha256": "53f86ba6363be9bb528363032aca7b2a30f8b60cf39e93998127273cdc6ccbee",
+  "files": {
+    "diagnostics.pdf": "44ffa56a69ed6bf49dcdff0b080139f5b59416a4260a5f027b5b55066cbac336",
+    "diagnostics.png": "239bc79130be8c25ee5e9ce1243abb221dba2ed8a4b1d8c3e8a1149a3bcc25ed"
+  }
+}

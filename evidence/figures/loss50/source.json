@@ -1,0 +1,18 @@
+{
+  "experiment": "E03",
+  "condition": "loss50",
+  "seed": 101,
+  "controllers": [
+    "fixed",
+    "adaptive",
+    "gated",
+    "pd",
+    "oracle"
+  ],
+  "source": "results_locked/trials/loss50.npz",
+  "source_sha256": "e66e09db85537c74d3383f1bdbc77c4530700672856abd0294d2c688eea2c1d8",
+  "files": {
+    "diagnostics.pdf": "f311247d6afb36d969e9e368a2e459f6fc51a3cab35564352ecab0e93dd6dca6",
+    "diagnostics.png": "1b62a2c54876404c893e8c6244a66d57d4ceaf205ed4a76ef32989614ca2ae4f"
+  }
+}

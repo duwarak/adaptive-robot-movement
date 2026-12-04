@@ -1,0 +1,18 @@
+{
+  "experiment": "E08",
+  "condition": "noise",
+  "seed": 101,
+  "controllers": [
+    "fixed",
+    "adaptive",
+    "gated",
+    "pd",
+    "oracle"
+  ],
+  "source": "results_locked/trials/noise.npz",
+  "source_sha256": "b30dd0c3e3d9e5cbf4ff3702c9b3598bf6f3149d4c5bf40d5671250692972158",
+  "files": {
+    "diagnostics.pdf": "6b0b6bd5b241261e5450045cf93c32ec537279048ae092843953f2bd9a0048f4",
+    "diagnostics.png": "49a450f6ed63c6a229dba3d33d4f6819e926c057d9da55ddb02c296fb97e2652"
+  }
+}

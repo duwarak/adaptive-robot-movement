@@ -1,0 +1,28 @@
+{
+  "method": "behavioral-cloning",
+  "training_seed": 11,
+  "aggregation": [
+    {
+      "stage": 1,
+      "visited_by": "teacher",
+      "examples": 800,
+      "expert_label": "computed torque",
+      "feature_sha256": "958745b6679c549775f1484a6e1e13a8421805beb8fbb7f09834db7d8b1010bc"
+    },
+    {
+      "stage": 2,
+      "visited_by": "teacher",
+      "examples": 800,
+      "expert_label": "computed torque",
+      "feature_sha256": "0d34dd8ceca87210c83bba6e41e511d15092b06b09f2d77db42661fb16017335"
+    }
+  ],
+  "validation_trajectories": 3,
+  "validation_seed": 10011,
+  "final_samples": 4800,
+  "config_sha256": "f9383c62b182b59766b65e1600e69c48e0ad5993d4f9f2241893388cb318a925",
+  "checkpoint_sha256": "b9d474a8eda9a50a7902583b8459fecdcf0c87bb5f71312dd4645a0e08fa5c94",
+  "backend": "mujoco",
+  "evaluations_sha256": "3ab660d729f015bb6610f510bd2f52c6d804ec3d56628550929b054dcdd0cc04",
+  "code_commit": "5b23d01734c19a8ddac91c878ba0fe10f736278f"
+}

@@ -1,0 +1,18 @@
+{
+  "experiment": "E05",
+  "condition": "gradual",
+  "seed": 101,
+  "controllers": [
+    "fixed",
+    "adaptive",
+    "gated",
+    "pd",
+    "oracle"
+  ],
+  "source": "results_locked/trials/gradual.npz",
+  "source_sha256": "0707b7c80ca10e631a994047bf7558e51246ffe2a154214c00c1b690b0f426ee",
+  "files": {
+    "diagnostics.pdf": "43e3cceddaa7812d6ae9e36e9fd1cc00bd78f35be4b54ae25f4555f4bd63663b",
+    "diagnostics.png": "029af675302cd60904d8bdcfd391f14bd5835d51d17ed7dcfc366325f38866ea"
+  }
+}
