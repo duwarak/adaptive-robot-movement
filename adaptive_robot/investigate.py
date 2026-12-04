@@ -5,9 +5,7 @@ import numpy as np
 
 from .lab import PROTOCOL,ROOT,dump,new_dir
 from src.challenge import simulate
-from src.diagnostics import profile,sensitivity
 from src.dynamics import MuJoCo,nominal
-from src.experiment import rollout
 from src.learn import load_policy
 from .learning import write_rows
 
@@ -43,8 +41,10 @@ def run(ex,out,seed=101):
                 min_eigenvalue=float(np.linalg.eigvalsh(dense).min())))
         write_rows(out/"mass.csv",rows)
     elif ex=="E16":
+        from src.diagnostics import profile
         dump(out/"timing.json",profile(policy))
     elif ex=="E15":
+        from src.experiment import rollout
         archive_policy=load_policy(ROOT/"results/policy.pt")
         traces={engine:rollout(engine,archive_policy,"adaptive","loss50",seed)
                 for engine in ("analytic","mujoco")}
@@ -52,6 +52,7 @@ def run(ex,out,seed=101):
         dump(out/"delta.json",dict(seed=seed,max_abs_angle_difference_rad=float(abs(traces["analytic"][:,1:3]-traces["mujoco"][:,1:3]).max())))
     elif ex=="E22":
         a=simulate(policy,"fixed",PROTOCOL["conditions"]["loss50"],seed,PROTOCOL)
+        from src.diagnostics import sensitivity
         write_rows(out/"sensitivity.csv",sensitivity(a))
     elif ex=="E21":
         from src.challenge import score

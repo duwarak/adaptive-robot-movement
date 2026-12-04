@@ -55,7 +55,7 @@ def validate():
                 keys={"factorial.csv":["seed","gain","speed","controller"],"actuators.csv":["seed","speed","plant"],
                       "tuning.csv":["kp","kd","ki"],"sensor_windows.csv":["condition","seed","t_start_s"]}[f]
                 compare_records(new,saved,keys)
-    for folder in sorted((ROOT/"media/lab").iterdir()):
+    for folder in sorted(p for p in (ROOT/"media/lab").iterdir() if p.is_dir()):
         manifest=json.loads((folder/"manifest.json").read_text())
         for name,digest in manifest["files"].items():
             assert sha(folder/name)==digest,(folder,name)
