@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adaptive-robot-lab"
+version = "0.2.0"
+description = "MuJoCo experiments on tracking and mechanical identifiability"
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[tool.setuptools]
+packages = ["adaptive_robot", "src"]
+
+[tool.setuptools.package-data]
+adaptive_robot = ["catalog.json"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}

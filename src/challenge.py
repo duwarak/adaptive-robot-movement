@@ -52,7 +52,7 @@ def forces(condition, elapsed, velocity, delivered):
     return gain, external
 
 
-def simulate(policy, mode, condition, seed, cfg):
+def simulate(policy, mode, condition, seed, cfg, *, observer=None):
     """Return the timestamped trace. Estimates in each row include its transition."""
     env = MuJoCo()
     if env.model.opt.timestep != DT or cfg["dt_s"] != DT or cfg["command_limit_Nm"] != LIMIT:
@@ -105,6 +105,8 @@ def simulate(policy, mode, condition, seed, cfg):
             estimator.update(obs_q, obs_v, measured_v, issued)
         rows[step] = [t, *q, *ref[0], *gain, *estimator.gain, *issued, *v, *base,
                       *predicted_v, *measured_v, *applied, *external, *gate]
+        if observer is not None:
+            observer(env, rows[step], mode)
         q, v, obs_q, obs_v = next_q, next_v, measured_q, measured_v
     return rows
 

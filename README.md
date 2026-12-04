@@ -22,7 +22,7 @@ We committed the protocol before running 14 conditions × 7 controllers × 3 pai
 
 In the healthy opposing-torque case the adaptive estimator flagged a weak shoulder for about 98% of post-event samples. In the 10%-authority, high-speed case it reached the command limit about 94% of the time. These results use one frozen trained policy. The larger fault study tests simulated execution on this arm.
 
-[All seeds and controllers](results_locked/scores.csv) · [Means and sample deviations](results_locked/review/summary.csv) · [Offline trial explorer](results_locked/review/trials.html) · [Reproduction and metric definitions](docs/experiment-guide.md) · [Research journal and reviewer guide](docs/reviewer-guide.md) · [Ten-project source audit](docs/reference-audit.md)
+[All seeds and controllers](results_locked/scores.csv) · [Means and sample deviations](results_locked/review/summary.csv) · Native trial explorer: `python -m adaptive_robot explore E03 --show` · [Reproduction and metric definitions](docs/experiment-guide.md) · [Research journal and reviewer guide](docs/reviewer-guide.md) · [Ten-project source audit](docs/reference-audit.md)
 
 The five reconstruction commits preserve the surviving one-joint example, research report, rebuilt two-joint prototype and preliminary analytic trials. Later commits record the MuJoCo runs and new investigations. The original development history was unavailable. See [provenance](docs/provenance.md).
 

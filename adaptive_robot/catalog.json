@@ -1,0 +1,78 @@
+{
+  "E01": {
+    "condition": "nominal",
+    "question": "Does the frozen student follow healthy motion?"
+  },
+  "E02": {
+    "condition": "nominal",
+    "question": "How closely does the student track compared with its teacher?"
+  },
+  "E03": {
+    "condition": "loss50",
+    "question": "Can online gain estimation restore tracking after 50% shoulder weakening?"
+  },
+  "E04": {
+    "condition": "loss70",
+    "question": "How does lower shoulder authority affect compensation?"
+  },
+  "E05": {
+    "condition": "gradual",
+    "question": "Can adaptation track a gradual loss of authority?"
+  },
+  "E06": {
+    "condition": "pulse",
+    "question": "Does a short external torque cause a false motor diagnosis?"
+  },
+  "E07": {
+    "condition": "viscous",
+    "question": "Can classical feedback outperform adaptive compensation under friction?"
+  },
+  "E08": {
+    "condition": "noise",
+    "question": "How sensitive is compensation to noisy observed velocity?"
+  },
+  "E09": {
+    "condition": "delay",
+    "question": "What does a 20 ms command delay do to tracking?"
+  },
+  "E10": {
+    "condition": "inertia",
+    "question": "Can the estimator confuse extra inertia with weak actuation?"
+  },
+  "E11": {
+    "condition": "compound",
+    "question": "What happens when loss, friction and delay coincide?"
+  },
+  "E12": {
+    "condition": "loss50",
+    "question": "Does estimation change motion when compensation is disabled?"
+  },
+  "E13": {
+    "condition": "viscous",
+    "question": "How do PD, the teacher and learned compensation compare under load?"
+  },
+  "E14": {
+    "condition": "loss50",
+    "question": "How close is adaptive tracking to the gain-informed oracle?"
+  },
+  "E15": {
+    "condition": "loss50",
+    "question": "How closely do the two engines agree on matched trials?"
+  },
+  "E17": {
+    "condition": "unseen",
+    "question": "How does a faster trajectory change closed-loop performance?"
+  },
+  "E18": {
+    "condition": "severe",
+    "question": "Does compensation fail near the torque ceiling?"
+  },
+  "E19": {
+    "condition": "noise",
+    "question": "Does a small-residual gate improve noisy tracking?"
+  },
+  "E23": {
+    "condition": "mimic_loss",
+    "question": "Can distinct mechanical causes generate identical motion?"
+  }
+}
