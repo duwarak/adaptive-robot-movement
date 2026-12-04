@@ -127,6 +127,45 @@ def native(ex, mode, args, *, fresh_simulation):
         return traces
 
 
+def tracking_panel(traces):
+    colors=["#96bfff","#6de4a3","#ffb357","#ff82a5","#ceaeff"]
+    signals={}
+    for (mode,a),color in zip(traces.items(),colors):
+        error=rms(a[:,1:3]-a[:,3:5])
+        post=np.flatnonzero((a[:,0]>=EVENT)&(error>.08))
+        recovered=None
+        if len(post):
+            start=post[0]
+            after=first_sustained(error[start:]<=.08,40)
+            if after is not None:
+                recovered=a[start+after+39,0]
+        signals[mode]=(error,color,recovered)
+    return signals
+
+
+def draw_tracking(draw,x,y,w,h,t,j,signals,title_font,small_font):
+    draw.text((x+9,y+2),"Joint tracking error (rad)",font=title_font,fill="white")
+    left,right,top,bottom=x+40,x+w-13,y+39,y+h-28
+    maximum=max(.10,max(err.max() for err,_,_ in signals.values()))
+    def position(i,value):
+        return left+(right-left)*i/(len(t)-1),bottom-(bottom-top)*value/maximum
+    draw.line((left,top,left,bottom,right,bottom),fill="#85939e")
+    draw.text((x+3,top-3),f"{maximum:.2f}",font=small_font,fill="white")
+    draw.text((left,bottom+4),"0 s",font=small_font,fill="white")
+    draw.text((right-22,bottom+4),"6 s",font=small_font,fill="white")
+    event=position(round(EVENT/DT),0)[0]
+    draw.line((event,top,event,bottom),fill="#baa07e")
+    draw.text((event+2,top),"event",font=small_font,fill="#dbbf99")
+    for error,color,_ in signals.values():
+        pts=[position(i,error[i]) for i in range(0,j+1,4)]+[position(j,error[j])]
+        if len(pts)>1:
+            draw.line(pts,fill=color,width=2)
+    for k,(mode,(error,color,recovered)) in enumerate(signals.items()):
+        status="returned" if recovered is not None and t[j]>=recovered else "above" if error[j]>.08 else "within"
+        draw.text((x+8+(k%2)*(w//2),y+h+4+16*(k//2)),f"{mode}: {status}",font=small_font,fill=color)
+    draw.text((x+8,y+h+55),"Band: 0.08 rad | return held for 0.20 s",font=small_font,fill="white")
+
+
 def record(ex,traces,args,dest,*,sources=None,title=None):
     w,h=timing(args)
     modes=list(traces)
@@ -143,6 +182,7 @@ def record(ex,traces,args,dest,*,sources=None,title=None):
     if args.format=="png":
         indices=[min(len(t)-1,round((EVENT+.8)/DT))]
     headline,body=font(17,True),font(12)
+    chart=tracking_panel(traces) if len(traces)==5 else None
     still_frames=[]
     file=dest/("movement."+args.format)
     with ExitStack() as stack:
@@ -172,6 +212,8 @@ def record(ex,traces,args,dest,*,sources=None,title=None):
                     f"Velocity residual {rms(row[17:19]-row[15:17]):.3f} rad/s"]
                 for line,s in enumerate(readings):
                     draw.text((x+8,y+h+27+16*line),s,font=body,fill="#d0e5ed")
+            if chart:
+                draw_tracking(draw,2*w,61+h+108,w,h,t,j,chart,headline,body)
             draw.text((8,height-22),"Green = target | Solid links = simulated arm",font=body,fill="#83edbc")
             if frame_idx==len(indices)//2:
                 image.save(dest/"frame.png")

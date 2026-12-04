@@ -1,6 +1,7 @@
 """Run from the repository root or an editable installation."""
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from .lab import CATALOG, DEFAULT_MODES, MODES, ROOT, archived, fresh, new_dir, save_run
@@ -56,6 +57,8 @@ def parser():
 
 
 def main():
+    if sys.stdout.encoding and sys.stdout.encoding.lower() not in ("utf-8","utf8"):
+        sys.stdout.reconfigure(encoding="utf-8")
     p=parser()
     a=p.parse_args()
     if a.action=="list":
