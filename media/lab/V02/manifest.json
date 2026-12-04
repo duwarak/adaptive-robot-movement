@@ -1,0 +1,32 @@
+{
+  "experiment": "E01",
+  "seed": 101,
+  "frames": 72,
+  "fps": 12,
+  "camera": "close",
+  "size_px": [
+    368,
+    424
+  ],
+  "playback_speed": 1.0,
+  "source_dt_s": 0.005,
+  "event_s": 2.4,
+  "source_duration_s": 6.0,
+  "panels": {
+    "fixed": {
+      "condition": "nominal",
+      "controller": "fixed",
+      "trace_source": "results_locked/trials/nominal.npz",
+      "checkpoint_sha256": "977f0a6f1ce7dd367f635cfc8b25f25e6313b86359e02606678ee155fc24559b",
+      "array_sha256_float64": "470a859247b6d6f0d8de29d31c2d3926c7ee3658f0e438b31fa58bec3319a6e2"
+    }
+  },
+  "model_sha256": "6808dbf34a211bbe1147b64813859ffbb25308a803faa1cd1ec285955fbd3533",
+  "config_sha256": "dd5559c79251372d5c55f428ab1f1a94dabcf9ab5118528925cbd5699a02c4c5",
+  "mujoco": "4.1.0",
+  "code_commit": "90ab7e4b1908812b22851a42fb10c99c56f9d7ca",
+  "files": {
+    "movement.mp4": "e03fcf090bbae95c9fd0d1f17c9e805814c0c26a90cf97b2ac1c8b5753d03c4b",
+    "frame.png": "3680f0c5f03a917afc1804c3a4c2e99b667432fd4eb5dde7af9e3b1fde2ad4df"
+  }
+}

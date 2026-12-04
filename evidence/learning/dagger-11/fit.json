@@ -1,0 +1,28 @@
+{
+  "method": "dagger",
+  "training_seed": 11,
+  "aggregation": [
+    {
+      "stage": 1,
+      "visited_by": "student",
+      "examples": 800,
+      "expert_label": "computed torque",
+      "feature_sha256": "8972bb193d3453a27510f2f29228ae13c61de1cdcf0102ec0cfc112442faecee"
+    },
+    {
+      "stage": 2,
+      "visited_by": "student",
+      "examples": 800,
+      "expert_label": "computed torque",
+      "feature_sha256": "3257f2e80e5da31885bf63185f6c6d03ac26c98cc32bbddea64d48d7086bdffa"
+    }
+  ],
+  "validation_trajectories": 3,
+  "validation_seed": 10011,
+  "final_samples": 4800,
+  "config_sha256": "f9383c62b182b59766b65e1600e69c48e0ad5993d4f9f2241893388cb318a925",
+  "checkpoint_sha256": "04282d35b4c382557db750538dcb2b2a27d329173529241cd4c4f652ba90a431",
+  "backend": "mujoco",
+  "evaluations_sha256": "c90ee3290363a493f07b2537c6cfc8af3c9f0ed5a70d64490dfa361f29170772",
+  "code_commit": "5b23d01734c19a8ddac91c878ba0fe10f736278f"
+}

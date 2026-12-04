@@ -1,0 +1,34 @@
+{
+  "code_commit": "02f48b5c4cfd6a20cc9918a299f8a8af0fdbe8a2",
+  "config_sha256": "f9383c62b182b59766b65e1600e69c48e0ad5993d4f9f2241893388cb318a925",
+  "mujoco": "4.1.0",
+  "checkpoint_sha256": "977f0a6f1ce7dd367f635cfc8b25f25e6313b86359e02606678ee155fc24559b",
+  "sensor_columns": [
+    "time_s",
+    "issued_Nm",
+    "measured_motor_Nm",
+    "motion_estimate",
+    "true_gain",
+    "q1_rad",
+    "q2_rad"
+  ],
+  "actuator_columns": [
+    "time_s",
+    "q1_rad",
+    "q2_rad",
+    "ref1_rad",
+    "ref2_rad",
+    "issued1_Nm",
+    "motor1_Nm",
+    "force_limit1_Nm"
+  ],
+  "hashes": {
+    "actuators.csv": "34894ab83a789d8145450ef2710dfefb5cad9c20ab4d1d9e0512920da9618dfc",
+    "actuator_observations.npz": "2956bbef3e4bcb11d5a401f0e0295d3435a59ab44fa9678a9f1e22a4485e6300",
+    "factorial.csv": "cf3027933cff81ba8fbc9aeec5d1559285e3da21f461b938d38f068f6aa4b75c",
+    "factorial.npz": "d4c54072abe02aff9926cd07dd8546e4fb780257a65dae147a0fdd821934b445",
+    "sensor_observations.npz": "14b9d36a514a43a48156544ab0ac89d0a345f15c8fdd0e504de861051cd77055",
+    "sensor_windows.csv": "cd18b05c057bc609cb838d96b221b0a7360d11a0d10214952acd8f5dabcaa47a",
+    "tuning.csv": "e677c9f76024e47961bffa03ff37a2754f713b4bc504ea9bc112630c66f36635"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "experiment": "E00",
+  "seed": null,
+  "backend": "mujoco",
+  "mujoco": "4.1.0",
+  "fps": 12,
+  "frames": 60,
+  "duration_s": 5,
+  "dt_s": 0.005,
+  "event_s": 1.0,
+  "controller": "fixed",
+  "checkpoint": null,
+  "model_source": "archive/one_joint_original.py",
+  "code_commit": "90ab7e4b1908812b22851a42fb10c99c56f9d7ca",
+  "model_source_sha256": "62f92956dfb516b7ba9d9c8a0ef64a90222d8f1f600c6fac5b7e0e1f9471f827",
+  "files": {
+    "movement.mp4": "5ca9bc455e9fbc6ecf4726679f7e6fa202fda7ba2e03955504d0112148c50c71",
+    "frame.png": "ede39885e68913840363362fe74230f430b2dbc6c0e634cf54dc5b6fcb9a5694",
+    "trajectory.csv": "118b63f7a670c17cad670dc4ed84207ccb0f25cbf7c1ac443ceb5e97e852783f"
+  }
+}

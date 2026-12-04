@@ -1,0 +1,8 @@
+# Freeze line endings of inputs whose raw bytes are part of the evidence chain.
+configs/*.json text eol=lf
+model/*.xml text eol=lf
+archive/*.py text eol=lf
+results_locked/scores.csv text eol=crlf
+evidence/**/*.csv -text
+media/lab/V01/trajectory.csv -text
+scripts/*.sh text eol=lf
