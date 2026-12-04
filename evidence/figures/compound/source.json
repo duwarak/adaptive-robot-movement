@@ -1,0 +1,18 @@
+{
+  "experiment": "E11",
+  "condition": "compound",
+  "seed": 101,
+  "controllers": [
+    "fixed",
+    "adaptive",
+    "gated",
+    "pd",
+    "oracle"
+  ],
+  "source": "results_locked/trials/compound.npz",
+  "source_sha256": "bf756ce63f9e8856ec75cbaa5a5c02e03f806da21c2eda5f9169fc0b3d2af1cb",
+  "files": {
+    "diagnostics.pdf": "b5ff549de03b7f14fd98b794934b8dc590c64e1912b85b827e2c898aaf6ba340",
+    "diagnostics.png": "50186433c9cc25178ded34ebd81c116a2df2620fdc823e312f36e44824a32592"
+  }
+}

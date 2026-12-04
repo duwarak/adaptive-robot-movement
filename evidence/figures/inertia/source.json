@@ -1,0 +1,18 @@
+{
+  "experiment": "E10",
+  "condition": "inertia",
+  "seed": 101,
+  "controllers": [
+    "fixed",
+    "adaptive",
+    "gated",
+    "pd",
+    "oracle"
+  ],
+  "source": "results_locked/trials/inertia.npz",
+  "source_sha256": "a93ca30b600b8082edce3e86dfc2264e3c35afec26789eb0e752234d276a3139",
+  "files": {
+    "diagnostics.pdf": "db493aec870d7b6fef586d9ede34649b9d466b40d9d04c2705bff5d3ffbfb557",
+    "diagnostics.png": "cd2a38c9614158515f84d99ec50c0c3a600f178798359f05b060a428245c46fc"
+  }
+}

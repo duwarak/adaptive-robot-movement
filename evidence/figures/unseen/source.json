@@ -1,0 +1,18 @@
+{
+  "experiment": "E17",
+  "condition": "unseen",
+  "seed": 101,
+  "controllers": [
+    "fixed",
+    "adaptive",
+    "gated",
+    "pd",
+    "oracle"
+  ],
+  "source": "results_locked/trials/unseen.npz",
+  "source_sha256": "5582f0fd6fe5188e46dc0fbe613d295a52b94697cc5366e4ed556525b139a0e0",
+  "files": {
+    "diagnostics.pdf": "b06f87651a454ae81c99614c9f50d0df12e3e77e513ad077c627c69e9981a49c",
+    "diagnostics.png": "b803ad96153d883605684dfc8a11399f04da0277013f6e10480f7cab45bf747b"
+  }
+}

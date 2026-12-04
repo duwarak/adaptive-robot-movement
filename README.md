@@ -2,11 +2,33 @@
 
 A simulated two-joint arm follows a moving target. At 2.4 seconds, the experiment can secretly weaken its shoulder motor. Can the arm use its recent commands and measured motion to estimate how much torque the motor still delivers and improve tracking?
 
-**On three fresh MuJoCo trajectories, 50% shoulder weakening raised the fixed policy's tracking error to 0.10574 rad. Online compensation brought it down to 0.03767 rad.** A healthy motor opposed by an external torque produced the same motion and the same estimated weakness. This separates what the controller can recover from what it can diagnose.
+**On three locked MuJoCo trajectories, 50% shoulder weakening raised the fixed policy's tracking error to 0.10574 rad. Online compensation brought it down to 0.03767 rad.** A healthy motor opposed by an external torque produced the same motion and the same estimated weakness. This separates what the controller can recover from what it can diagnose.
 
 ![Two MuJoCo replays at the same timestamp, showing fixed and adaptive tracking against the green reference](media/mujoco-comparison.gif)
 
 Recorded MuJoCo joint states, seed 101, replayed through the native renderer. Both sides use the same starting state, target and motor limits. The green line shows the target pose. The injected gain label is visible only for evaluation. [MP4](media/mujoco-comparison.mp4) · [Still frame](media/mujoco-frame.png)
+
+## Run the experiment on your laptop
+
+Open the checkout in VS Code, select the Python environment with the [tested dependencies](requirements-tested.txt) and press **Ctrl+Shift+B**. The default build task runs five real MuJoCo simulations and prints their post-event tracking errors. The same experiment runs from a terminal.
+
+```bash
+python -m pip install -r requirements-tested.txt
+python -m pip install --no-deps -e .
+python -m adaptive_robot run E03 --seed 101
+python -m adaptive_robot live E03 --controller adaptive
+python -m adaptive_robot explore E03 --show
+```
+
+[![Five controllers at 3.00 s in the VS Code run](media/lab/V16/frame.png)](media/lab/V16/movement.mp4)
+
+The five panels replay the same target, event, command limit and seed. In the saved VS Code run, post-event error was **0.11243 rad fixed**, **0.04021 adaptive**, **0.05654 gated**, **0.08888 PD** and **0.03643 oracle**. No controller reached the command limit. The terminal reproduction matched the raw observations and scores byte for byte. [Run manifest](evidence/vscode-E03/run.json) · [Scores](evidence/vscode-E03/scores.csv) · [Video source manifest](media/lab/V16/manifest.json)
+
+## What changed the scientific conclusion?
+
+At half torque, the estimator improved tracking. With an appropriately opposing external load, a healthy motor produced exactly the same angles. Across three new seeds, motion-only inference flagged both conditions in every excited window. An independent simulated motor-force reading flagged the weak motor in **36/36** windows and the healthy loaded motor in **0/36**. This result depends on the specified sensor and noise model. Hardware performance remains unmeasured.
+
+Six new imitation policies tested whether more student-visited states improve movement. DAgger's tracking differences were small and mixed across conditions. At 10% shoulder authority and 1.7× speed, the tuned PID baseline tracked substantially better than learned compensation. The [four new investigations](experiments/E24/README.md) begin with the learning comparison. [All 28 experiment records](experiments/README.md) · [New numerical findings](evidence/analysis/) · [Sixteen movement videos](media/lab/README.md) · [Reproduction instructions](REPRODUCIBILITY.md) · [Correction report](docs/correction-report.md)
 
 ## Results from the locked test set
 

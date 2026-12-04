@@ -1,0 +1,18 @@
+{
+  "experiment": "E07",
+  "condition": "viscous",
+  "seed": 101,
+  "controllers": [
+    "fixed",
+    "adaptive",
+    "gated",
+    "pd",
+    "oracle"
+  ],
+  "source": "results_locked/trials/viscous.npz",
+  "source_sha256": "beda1fe471a53db8f2303df4a5bec1dee441eed957729d51f59a4e3914253c0b",
+  "files": {
+    "diagnostics.pdf": "0693cc7712d0e37c12ec76f2f2861c8a2ff1f635054e5eedc5c4f8a384b1e719",
+    "diagnostics.png": "457a654e422d59b23f042ee8a24da237016ece0210955669bded1c6002b5d65b"
+  }
+}

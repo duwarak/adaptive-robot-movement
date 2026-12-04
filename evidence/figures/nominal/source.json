@@ -1,0 +1,18 @@
+{
+  "experiment": "E01",
+  "condition": "nominal",
+  "seed": 101,
+  "controllers": [
+    "fixed",
+    "adaptive",
+    "gated",
+    "pd",
+    "oracle"
+  ],
+  "source": "results_locked/trials/nominal.npz",
+  "source_sha256": "2c6e67b1b8d47047ef702b5698f6a8c4fe5d388611590de01c91ff50ee74dc5f",
+  "files": {
+    "diagnostics.pdf": "2986faca6ec199c807c1be157908c7a7e5c2c8463a3ad6a2bd79a75f67b2704d",
+    "diagnostics.png": "c27865008e1a3d10f1c4d1f3b5e09c3930079566d8b0250052ce027e9b653014"
+  }
+}

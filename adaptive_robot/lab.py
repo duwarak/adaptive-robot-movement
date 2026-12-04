@@ -60,6 +60,8 @@ def archived(experiment, modes, seed, source=None):
         if meta["experiment"] != experiment or meta["seed"] != seed:
             raise ValueError("The selected experiment or seed differs from the run manifest")
         archive = folder/"traces.npz"
+        if sha(archive) != meta["trace_sha256"]:
+            raise ValueError("Recorded observations differ from their manifest")
         keys = modes
     else:
         archive = ROOT/"results_locked"/"trials"/(case+".npz")

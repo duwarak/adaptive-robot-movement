@@ -226,6 +226,11 @@ def verify_checkout(report_path):
             print(name,rollouts[name],flush=True)
         except Exception as error:
             errors[name]=repr(error)
+    try:
+        from adaptive_robot.audit import validate
+        rollouts["development_studies"]=validate()
+    except Exception as error:
+        errors["development_studies"]=repr(error)
     report=dict(commit=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
                 files=entries,simulations_replayed=rollouts,errors=errors)
     report_path.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")

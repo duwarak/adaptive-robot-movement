@@ -1,0 +1,18 @@
+{
+  "experiment": "E09",
+  "condition": "delay",
+  "seed": 101,
+  "controllers": [
+    "fixed",
+    "adaptive",
+    "gated",
+    "pd",
+    "oracle"
+  ],
+  "source": "results_locked/trials/delay.npz",
+  "source_sha256": "dbe7294ced7443156472a93ce896105328ba74f9afebd9982883bd70ff8b2311",
+  "files": {
+    "diagnostics.pdf": "434e7a9a9d9ce035daf59329808ec7c3f681231a7e109849737ef133cbfb10e3",
+    "diagnostics.png": "96fde47d9e3693ca4439bbf247b85dfda9f1da1061d2e6344a53298539b24f84"
+  }
+}

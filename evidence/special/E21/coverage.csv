@@ -1,0 +1,7 @@
+training,seed,case,rmse_rad
+perturbed,101,nominal,0.0364302003394526
+perturbed,101,loss50,0.11242792925597309
+perturbed,101,unseen,0.945554572247127
+nominal_only,101,nominal,0.3158805105630848
+nominal_only,101,loss50,1.3282002808362086
+nominal_only,101,unseen,3.291619887793062

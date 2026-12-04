@@ -1,0 +1,18 @@
+{
+  "experiment": "E18",
+  "condition": "severe",
+  "seed": 101,
+  "controllers": [
+    "fixed",
+    "adaptive",
+    "gated",
+    "pd",
+    "oracle"
+  ],
+  "source": "results_locked/trials/severe.npz",
+  "source_sha256": "8827a79bf4c89e0d40a1b52b824585dd48d0462bbbbb72248217734601ecff2a",
+  "files": {
+    "diagnostics.pdf": "39fb18ec4175cd1dc8186384b9b38c4f26b6ba74cf7bce34bcd273435f88e14f",
+    "diagnostics.png": "bd23548a1fabf994ac7982a40ce979ed2fe72b669111b3ddbe0b6b516d79d6ee"
+  }
+}

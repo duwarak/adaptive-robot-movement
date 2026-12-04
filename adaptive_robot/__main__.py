@@ -6,14 +6,21 @@ from pathlib import Path
 from .lab import CATALOG, DEFAULT_MODES, MODES, ROOT, archived, fresh, new_dir, save_run
 
 
+from .investigate import SPECIAL
+
+ALL_IDS=sorted(set(CATALOG)|set(SPECIAL))
+DEFAULT_COMPARISONS={"E02":["teacher","fixed"],"E12":["fixed","estimate_only","adaptive"],"E13":["pd","teacher","adaptive"],"E14":["fixed","adaptive","oracle"]}
+
+
 def parser():
     p = argparse.ArgumentParser(description="Adaptive Robot Movement · MuJoCo research lab")
     sub = p.add_subparsers(dest="action",required=True)
     sub.add_parser("list",help="List executable matched movement experiments")
     for action in ("describe","run","compare","explore","visualize","live","record","replay"):
         cmd = sub.add_parser(action)
-        cmd.add_argument("id",choices=CATALOG,nargs="?")
-        cmd.add_argument("--experiment",choices=CATALOG)
+        choices=ALL_IDS if action in ("describe","run") else CATALOG
+        cmd.add_argument("id",choices=choices,nargs="?")
+        cmd.add_argument("--experiment",choices=choices)
         if action=="describe":
             continue
         cmd.add_argument("--seed",type=int,default=101)
@@ -32,6 +39,7 @@ def parser():
             cmd.add_argument("--size",type=int,nargs=2,default=[368,224],metavar=("WIDTH","HEIGHT"))
             cmd.add_argument("--camera",choices=["overview","close"],default="close")
         if action=="record":
+            cmd.add_argument("--headless",action="store_true",help="Use the offscreen renderer (default)")
             cmd.add_argument("--format",choices=["mp4","gif","png"],default="mp4")
         if action in ("explore","visualize"):
             cmd.add_argument("--show",action="store_true")
@@ -51,7 +59,8 @@ def main():
     p=parser()
     a=p.parse_args()
     if a.action=="list":
-        for key,row in CATALOG.items(): print(key,row["question"])
+        for key in ALL_IDS:
+            print(key,SPECIAL[key] if key in SPECIAL else CATALOG[key]["question"])
         return
     if a.action=="benchmark":
         from src.challenge import run
@@ -71,7 +80,16 @@ def main():
     if a.action=="describe":
         print((ROOT/"experiments"/ex/"README.md").read_text(encoding="utf-8"))
         return
-    modes=a.controller or (["adaptive"] if a.action in ("live","replay") else DEFAULT_MODES)
+    if a.action=="run" and ex in SPECIAL:
+        from .investigate import run
+        if a.controller or a.fault_strength is not None:
+            p.error("This investigation defines its own paired conditions and controllers")
+        if a.out is None:
+            from datetime import datetime,timezone
+            a.out=ROOT/"runs"/(ex+"-"+datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"))
+        run(ex,a.out,a.seed)
+        return
+    modes=a.controller or (["adaptive"] if a.action in ("live","replay") else DEFAULT_COMPARISONS.get(ex,DEFAULT_MODES))
     if len(set(modes))!=len(modes):
         p.error("Each controller must be selected only once")
     if a.action in ("live","replay") and len(modes)!=1:
